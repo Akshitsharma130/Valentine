@@ -70,6 +70,18 @@
             display: none;
             animation: fadeIn 0.6s ease forwards;
         }
+.success-text {
+    font-size: 32px;
+    color: #e91e63;
+    margin-bottom: 20px;
+}
+
+.love-video {
+    width: 90%;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -83,31 +95,37 @@
         <h1>Will you be my Valentine? 😁</h1>
         <button class="btn yes-btn" onclick="sayYes()">Yes</button>
         <button class="btn no-btn" id="noBtn">No</button>
-
-        <div id="resultMessage">You take good decision!! Meet you soon 🎉</div>
     </div>
+ <div id="successScreen" class="hide">
+    <h1 class="success-text">You take good decision!! ❤️</h1>
+   <img src="woman-gives-a-Valentine-card-to-her-beloved-man-GettyImages-1914429771_FT.jpg" height="400px" width="400px"/>
+</div>
 
-    <script>
-        const noBtn = document.getElementById("noBtn");
+   <script>
+    const noBtn = document.getElementById("noBtn");
 
-        function moveButton() {
-            const container = document.querySelector(".container");
-            const maxX = container.clientWidth - noBtn.offsetWidth;
-            const maxY = container.clientHeight - noBtn.offsetHeight;
+    function moveButton() {
+        const container = document.querySelector(".container");
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
 
-            noBtn.style.left = randomX + "px";
-            noBtn.style.top = randomY + "px";
-        }
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
 
-        function sayYes() {
-    document.getElementById("resultMessage").style.display = "block";
-    $("#mainpa").addClass("hide");
-}
+    function sayYes() {
+        // Hide question container
+        document.getElementById("mainpa").style.display = "none";
 
-        noBtn.addEventListener("mouseover", moveButton);
-    </script>
+        // Show video screen
+        document.getElementById("successScreen").classList.remove("hide");
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+</script>
+
 </body>
 </html>
